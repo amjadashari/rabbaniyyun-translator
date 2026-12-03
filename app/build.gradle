@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+def twaUrl = 'https://rabbaniyyun.com/translate/'
+
+android {
+    namespace 'com.rabbaniyyun.translator'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.rabbaniyyun.translator'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        manifestPlaceholders = [host: 'rabbaniyyun.com', launchUrl: twaUrl]
+        resValue 'string', 'app_name', 'Rabbaniyyun Translator'
+        resValue 'string', 'launch_url', twaUrl
+    }
+    signingConfigs {
+        release {
+            storeFile file('../keystore/rabbaniyyun-translator.jks')
+            storePassword System.getenv('RT_KS_PASS') ?: ''
+            keyAlias 'translator'
+            keyPassword System.getenv('RT_KS_PASS') ?: ''
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
