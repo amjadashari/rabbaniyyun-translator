@@ -1,7 +1,5 @@
 plugins { id 'com.android.application' }
 
-def twaUrl = 'https://rabbaniyyun.com/translate/'
-
 android {
     namespace 'com.rabbaniyyun.translator'
     compileSdk 36
@@ -9,11 +7,9 @@ android {
         applicationId 'com.rabbaniyyun.translator'
         minSdk 24
         targetSdk 36
-        versionCode 1
-        versionName '1.0'
-        manifestPlaceholders = [host: 'rabbaniyyun.com', launchUrl: twaUrl]
+        versionCode 2
+        versionName '1.1'
         resValue 'string', 'app_name', 'Rabbaniyyun Translator'
-        resValue 'string', 'launch_url', twaUrl
     }
     signingConfigs {
         release {
@@ -29,4 +25,4 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }

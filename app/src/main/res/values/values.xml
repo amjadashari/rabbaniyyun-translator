@@ -1,5 +1,8 @@
 <resources>
     <color name="bg">#0f0f10</color>
-    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://rabbaniyyun.com\"} }]</string>
-    <style name="AppTheme" parent="android:Theme.Translucent.NoTitleBar" />
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
 </resources>
